@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.MenuButton?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="800.0" prefWidth="1200.0" style="-fx-background-color: #2b2b2b;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.restaurantpos.MainController">
+
+    <!-- TOP SECTION: Restaurant Name (Positioned at top) -->
+    <VBox alignment="CENTER" disable="true" layoutX="0.0" layoutY="0.0" prefHeight="120.0" prefWidth="1200.0" style="-fx-background-color: linear-gradient(to right, #c31432, #240b36);" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+        <children>
+            <Label style="-fx-font-size: 48px; -fx-font-weight: bold; -fx-text-fill: gold; -fx-effect: dropshadow(gaussian, black, 10, 0.5, 2, 2);" text="POOTJIES RESTAURANT">
+                <font>
+                    <Font name="System Bold Italic" size="27.0" />
+                </font>
+            </Label>
+            <Label style="-fx-font-size: 24px; -fx-text-fill: white; -fx-effect: dropshadow(gaussian, black, 5, 0.3, 1, 1);" text="FOOD &amp; DRINKS">
+                <font>
+                    <Font size="24.0" />
+                </font>
+            </Label>
+            <Label fx:id="timeLabel" style="-fx-font-size: 18px; -fx-text-fill: #ffd700; -fx-background-color: rgba(0,0,0,0.5); -fx-background-radius: 20; -fx-padding: 5 15;" text="2026-03-10 13:17:48">
+                <VBox.margin>
+                    <Insets top="10.0" />
+                </VBox.margin>
+            </Label>
+        </children>
+    </VBox>
+
+          <!-- LEFT SECTION: Menu Categories (Positioned below header on left) -->
+    <VBox layoutY="163.0" prefHeight="274.0" prefWidth="354.0" spacing="20.0" style="-fx-background-color: #363636; -fx-padding: 20; -fx-effect: dropshadow(gaussian, black, 20, 0.3, 0, 0); -fx-background-radius: 15;" AnchorPane.bottomAnchor="2262.6000000000004" AnchorPane.leftAnchor="0.0" AnchorPane.topAnchor="163.0">
+        <children>
+
+                  <!-- DINNER SECTION -->
+            <VBox prefHeight="234.0" prefWidth="374.0" style="-fx-background-color: #2a2a2a; -fx-background-radius: 15; -fx-padding: 15; -fx-border-color: #ff6b6b; -fx-border-width: 2; -fx-border-radius: 15;">
+                <children>
+                    <Label style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #ff6b6b; -fx-underline: true;" text="DINNER">
+                        <font>
+                            <Font name="System Bold" size="28.0" />
+                        </font>
+                        <VBox.margin>
+                            <Insets bottom="15.0" />
+                        </VBox.margin>
+                    </Label>
+
+                          <CheckBox fx:id="dinner1" style="-fx-text-fill: white; -fx-font-size: 18px;" text="Rice + Beef - M19.99">
+                        <VBox.margin>
+                            <Insets bottom="10.0" />
+                        </VBox.margin>
+                    </CheckBox>
+
+                          <CheckBox fx:id="dinner2" style="-fx-text-fill: white; -fx-font-size: 18px;" text="Rice + Chicken - M26.99">
+                        <VBox.margin>
+                            <Insets bottom="10.0" />
+                        </VBox.margin>
+                    </CheckBox>
+
+                          <CheckBox fx:id="dinner3" style="-fx-text-fill: white; -fx-font-size: 18px;" text="Macaroni + Beef - 35.99">
+                        <VBox.margin>
+                            <Insets bottom="10.0" />
+                        </VBox.margin>
+                    </CheckBox>
+
+                          <CheckBox fx:id="dinner4" style="-fx-text-fill: white; -fx-font-size: 18px;" text="Macaroni + Chicken - M39.99">
+                        <VBox.margin>
+                            <Insets bottom="5.0" />
+                        </VBox.margin>
+                    </CheckBox>
+                </children>
+            </VBox>
+        </children>
+    </VBox>
+
+            <!-- DRINKS SECTION -->
+      <VBox layoutX="698.0" layoutY="163.0" prefHeight="222.0" prefWidth="242.0" style="-fx-background-color: #2a2a2a; -fx-background-radius: 15; -fx-padding: 15; -fx-border-color: #4ecdc4; -fx-border-width: 2; -fx-border-radius: 15;">
+          <children>
+              <Label style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #4ecdc4; -fx-underline: true;" text="DRINKS">
+                  <font>
+                      <Font name="System Bold" size="28.0" />
+                  </font>
+                  <VBox.margin>
+                      <Insets bottom="15.0" />
+                  </VBox.margin>
+              </Label>
+
+                    <HBox alignment="CENTER_LEFT" spacing="10.0">
+                  <children>
+                      <Label style="-fx-text-fill: white; -fx-font-size: 18px;" text="Choose Drink:" />
+                      <MenuButton fx:id="drinksMenu" style="-fx-background-color: #4ecdc4; -fx-text-fill: black; -fx-font-weight: bold; -fx-font-size: 16px; -fx-background-radius: 10;" text="Select">
+                          <items>
+                              <MenuItem fx:id="drink1" text="Wine - M10.00" />
+                              <MenuItem fx:id="drink2" text="Beer - M25.00" />
+                              <MenuItem fx:id="drink3" text="Soda - M15.00" />
+                              <MenuItem fx:id="drink4" text="Juice - M16.50" />
+                          </items>
+                      </MenuButton>
+                  </children>
+              </HBox>
+
+                    <Label fx:id="selectedDrinkLabel" style="-fx-text-fill: #4ecdc4; -fx-font-size: 16px; -fx-font-style: italic; -fx-background-color: #1e1e1e; -fx-background-radius: 10; -fx-padding: 8;" text="No drink selected">
+                  <VBox.margin>
+                      <Insets top="10.0" />
+                  </VBox.margin>
+              </Label>
+          </children>
+      </VBox>
+
+            <!-- DESSERT SECTION -->
+      <VBox layoutX="371.0" layoutY="163.0" prefHeight="234.0" prefWidth="310.0" style="-fx-background-color: #2a2a2a; -fx-background-radius: 15; -fx-padding: 15; -fx-border-color: #ffb347; -fx-border-width: 2; -fx-border-radius: 15;">
+          <children>
+              <Label style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #ffb347; -fx-underline: true;" text="DESSERT">
+                  <font>
+                      <Font name="System Bold" size="28.0" />
+                  </font>
+                  <VBox.margin>
+                      <Insets bottom="15.0" />
+                  </VBox.margin>
+              </Label>
+
+                    <RadioButton fx:id="dessert1" style="-fx-text-fill: white; -fx-font-size: 18px;" text="Custard and Jelly - M11.99">
+                  <VBox.margin>
+                      <Insets bottom="10.0" />
+                  </VBox.margin>
+              </RadioButton>
+
+                    <RadioButton fx:id="dessert2" style="-fx-text-fill: white; -fx-font-size: 18px;" text="Chocolate Cake Slice - M7.99">
+                  <VBox.margin>
+                      <Insets bottom="10.0" />
+                  </VBox.margin>
+              </RadioButton>
+
+                    <RadioButton fx:id="dessert3" style="-fx-text-fill: white; -fx-font-size: 18px;" text="Cupcakes - M5.90">
+                  <VBox.margin>
+                      <Insets bottom="10.0" />
+                  </VBox.margin>
+              </RadioButton>
+
+                    <RadioButton fx:id="dessert4" style="-fx-text-fill: white; -fx-font-size: 18px;" text="Ice Cream - M6.00">
+                  <VBox.margin>
+                      <Insets bottom="5.0" />
+                  </VBox.margin>
+              </RadioButton>
+          </children>
+      </VBox>
+
+          <!-- BOTTOM SECTION: Payment and Buttons (Positioned at bottom) -->
+    <VBox layoutX="15.0" layoutY="444.0" prefHeight="375.0" prefWidth="926.0" spacing="20.0" style="-fx-background-color: #363636; -fx-padding: 30; -fx-effect: dropshadow(gaussian, black, 20, 0.3, 0, -5); -fx-background-radius: 15;">
+        <children>
+
+                  <!-- TOTAL AMOUNT Section -->
+            <GridPane hgap="30.0" prefHeight="191.0" prefWidth="730.0" style="-fx-background-color: #2a2a2a; -fx-background-radius: 20; -fx-padding: 20; -fx-border-color: gold; -fx-border-width: 2; -fx-border-radius: 20;" vgap="15.0">
+                <columnConstraints>
+                    <ColumnConstraints halignment="RIGHT" hgrow="SOMETIMES" minWidth="150.0" />
+                    <ColumnConstraints halignment="LEFT" hgrow="SOMETIMES" minWidth="200.0" />
+                </columnConstraints>
+                <rowConstraints>
+                    <RowConstraints maxHeight="89.6" minHeight="0.0" prefHeight="59.199853515625" vgrow="SOMETIMES" />
+                    <RowConstraints maxHeight="109.6" minHeight="20.0" prefHeight="50.400146484375" vgrow="SOMETIMES" />
+                    <RowConstraints minHeight="50.0" vgrow="SOMETIMES" />
+                    <RowConstraints minHeight="30.0" vgrow="SOMETIMES" />
+                </rowConstraints>
+
+                      <!-- TOTAL AMOUNT -->
+                <Label style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: white;" text="TOTAL AMOUNT:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                <Label fx:id="totalLabel" style="-fx-font-size: 36px; -fx-font-weight: bold; -fx-text-fill: #00ff00; -fx-effect: dropshadow(gaussian, #00ff00, 10, 0.5, 0, 0);" text="M0.00" textFill="WHITE" GridPane.columnIndex="1" GridPane.rowIndex="0">
+               <font>
+                  <Font size="13.0" />
+               </font>
+            </Label>
+
+                      <!-- AMOUNT TENDERED -->
+                <Label style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: white;" text="AMOUNT TENDERED:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+
+                      <!-- CHANGE -->
+                <Label style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: white;" text="CHANGE:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                <Label fx:id="changeLabel" style="-fx-font-size: 36px; -fx-font-weight: bold; -fx-text-fill: #ffb347; -fx-effect: dropshadow(gaussian, #ffb347, 10, 0.5, 0, 0);" text="M0.00" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                      <!-- Subtotal and Tax -->
+                <HBox spacing="20.0" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="3">
+                    <children>
+                        <Label prefHeight="26.0" prefWidth="101.0" style="-fx-text-fill: #888; -fx-font-size: 16px;" text="Subtotal:" />
+                        <Label fx:id="subtotalLabel" style="-fx-text-fill: #888; -fx-font-size: 16px;" text="M0.00" />
+                        <Label style="-fx-text-fill: #888; -fx-font-size: 16px;" text="Tax (10%):" />
+                        <Label fx:id="taxLabel" style="-fx-text-fill: #888; -fx-font-size: 16px;" text="M0.00" />
+                      <TextField fx:id="cashField" promptText="Enter amount" style="-fx-font-size: 24px; -fx-background-color: #1e1e1e; -fx-text-fill: white; -fx-border-color: #4ecdc4; -fx-border-width: 2; -fx-border-radius: 10; -fx-background-radius: 10; -fx-pref-width: 250px;" />
+                    </children>
+                </HBox>
+            </GridPane>
+
+                  <!-- BUTTONS SECTION -->
+            <HBox alignment="CENTER" spacing="30.0">
+                <children>
+
+                          <Button fx:id="resetBtn" mnemonicParsing="false" onAction="#handleReset" prefHeight="60.0" prefWidth="150.0" style="-fx-background-color: linear-gradient(to bottom, #4CAF50, #45a049); -fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold; -fx-background-radius: 30; -fx-effect: dropshadow(gaussian, black, 10, 0.5, 0, 5);" text="RESET">
+                        <cursor>
+                            <Cursor fx:constant="HAND" />
+                        </cursor>
+                    </Button>
+
+                          <Button fx:id="exitBtn" mnemonicParsing="false" onAction="#handleExit" prefHeight="60.0" prefWidth="150.0" style="-fx-background-color: linear-gradient(to bottom, #f44336, #d32f2f); -fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold; -fx-background-radius: 30; -fx-effect: dropshadow(gaussian, black, 10, 0.5, 0, 5);" text="EXIT">
+                        <cursor>
+                            <Cursor fx:constant="HAND" />
+                        </cursor>
+                    </Button>
+                </children>
+            </HBox>
+
+                  <!-- SAVE ORDER BUTTON -->
+            <HBox alignment="CENTER">
+                <children>
+                    <Button fx:id="saveBtn" mnemonicParsing="false" onAction="#handleSave" prefHeight="50.0" prefWidth="200.0" style="-fx-background-color: linear-gradient(to bottom, gold, #ffb347); -fx-text-fill: black; -fx-font-size: 18px; -fx-font-weight: bold; -fx-background-radius: 25; -fx-effect: dropshadow(gaussian, black, 10, 0.5, 0, 5);" text="SAVE ORDER">
+                        <cursor>
+                            <Cursor fx:constant="HAND" />
+                        </cursor>
+                    </Button>
+                </children>
+            </HBox>
+        </children>
+    </VBox>
+
+                                  <!-- CENTER SECTION: Receipt (Positioned in center) -->
+    <VBox alignment="TOP_CENTER" layoutX="951.0" layoutY="163.0" prefHeight="654.0" prefWidth="274.0" spacing="20.0" style="-fx-background-color: #1e1e1e; -fx-padding: 30; -fx-effect: dropshadow(gaussian, black, 20, 0.3, 0, 0); -fx-background-radius: 15;">
+        <children>
+            <Label style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: gold; -fx-underline: true;" text="YOUR ORDER">
+                <font>
+                    <Font name="System Bold" size="32.0" />
+                </font>
+            </Label>
+
+                                          <TextArea fx:id="receiptArea" editable="false" prefHeight="479.0" prefWidth="214.0" style="-fx-control-inner-background: #2a2a2a; -fx-text-fill: #00ff00; -fx-font-family: 'Courier New'; -fx-font-size: 14px; -fx-background-color: #2a2a2a; -fx-border-color: gold; -fx-border-width: 2; -fx-border-radius: 10; -fx-background-radius: 10;" wrapText="true">
+                <VBox.margin>
+                    <Insets top="10.0" />
+                </VBox.margin>
+            </TextArea>
+        </children>
+    </VBox>
+
+</AnchorPane>
